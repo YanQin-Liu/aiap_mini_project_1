@@ -8,6 +8,7 @@ from sklearn.utils._testing import ignore_warnings
 
 # Local application/library specific imports
 from aiap_mini_project_1.data_preparation import DataPreparation
+from aiap_mini_project_1.evaluation_report import write_evaluation_report
 from aiap_mini_project_1.model_training import ModelTraining
 
 logging.basicConfig(level=logging.INFO)
@@ -54,13 +55,17 @@ def main():
 
     # Find the best model based on R² score
     best_model_name = max(all_metrics, key=lambda k: all_metrics[k]["R²"])
-    best_model = all_models[best_model_name]
     logging.info(f"Best Model Found: {best_model_name}")
 
-    # Evaluate the best model on the test set
-    final_metrics = model_training.evaluate_final_model(
-        best_model, X_test, y_test, best_model_name
-    )
+    # Evaluate all models on the test set for the comparison report.
+    test_metrics = {
+        model_name: model_training.evaluate_final_model(
+            model, X_test, y_test, model_name
+        )
+        for model_name, model in all_models.items()
+    }
+    report_path = write_evaluation_report(all_metrics, test_metrics, best_model_name)
+    logging.info("Model evaluation report written to %s", report_path)
 
 
 if __name__ == "__main__":
