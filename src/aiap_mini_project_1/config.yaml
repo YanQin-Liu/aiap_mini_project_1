@@ -1,0 +1,31 @@
+file_path: 'data/mini_project_1_data.csv'
+target_column: log1p_shares
+val_test_size: 0.2
+val_size: 0.5
+random_search:
+  first_n_iter: 30
+  second_n_iter: 20
+  alpha_min: 0.0001
+  alpha_max: 10000
+  alpha_refinement_factor: 10
+grid_search:
+  alpha_points: 9
+  alpha_refinement_factor: 3
+cv: 5
+scoring: r2
+numerical_features:
+  - timedelta
+  - n_tokens_title
+  - log1p_tokens_content
+  - n_unique_tokens
+  - n_non_stop_words
+  - n_non_stop_unique_tokens
+  - num_imgs
+  - num_videos
+  - log1p_comments
+  - log1p_hrefs
+  - log1p_self_hrefs
+  - average_token_length
+  - num_keywords
+nominal_features:
+  - data_channel

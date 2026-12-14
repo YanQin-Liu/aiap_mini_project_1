@@ -1,0 +1,24 @@
+[project]
+name = "aiap-mini-project-1"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Miproyq", email = "123805062+YanQin-Liu@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fg-data-profiling>=4.20.0",
+    "jupyter>=1.1.1",
+    "numpy>=2.5.5",
+    "pandas==2.3.3",
+    "scikit-learn>=1.9.1",
+    "scipy==1.18.0",
+]
+
+[project.scripts]
+aiap-mini-project-1 = "aiap_mini_project_1.main:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
