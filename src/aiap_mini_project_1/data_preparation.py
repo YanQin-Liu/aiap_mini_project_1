@@ -34,7 +34,7 @@ class DataPreparation:
         pd.DataFrame: The cleaned DataFrame.
         """
         logging.info("Starting data cleaning.")
-        df.drop(columns=["URL", "self_reference_min_shares", "self_reference_max_shares", "self_reference_avg_shares", "kw_min_min", "kw_max_min", "kw_avg_min", "kw_min_max", "kw_max_max", "kw_avg_max", "kw_min_avg", "kw_avg_avg"], inplace=True)
+        df.drop(columns=["ID", "URL", "self_reference_min_shares", "self_reference_max_shares", "self_reference_avg_shares", "kw_min_min", "kw_max_min", "kw_avg_min", "kw_min_max", "kw_max_max", "kw_avg_max", "kw_min_avg", "kw_avg_avg"], inplace=True)
         df["num_hrefs"]= df["num_hrefs"].fillna(0)
         df["num_self_hrefs"]= df["num_self_hrefs"].fillna(0)
         df["num_imgs"]= df["num_imgs"].fillna(0)
