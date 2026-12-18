@@ -16,9 +16,9 @@ dependencies = [
     "scipy==1.18.0",
 ]
 
+[tool.uv]
+package = false
+
 [project.scripts]
 aiap-mini-project-1 = "aiap_mini_project_1.main:main"
 
-[build-system]
-requires = ["uv_build>=0.13.13,<0.14.0"]
-build-backend = "uv_build"

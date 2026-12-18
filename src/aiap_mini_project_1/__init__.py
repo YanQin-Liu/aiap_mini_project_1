@@ -1,1 +1,0 @@
-"""AIAP mini-project package."""

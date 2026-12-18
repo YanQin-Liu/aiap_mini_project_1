@@ -64,7 +64,13 @@ def main():
         )
         for model_name, model in all_models.items()
     }
-    report_path = write_evaluation_report(all_metrics, test_metrics, best_model_name)
+    report_path = write_evaluation_report(
+        all_metrics,
+        test_metrics,
+        best_model_name,
+        prediction_model=all_models[best_model_name],
+        training_features=X_train,
+    )
     logging.info("Model evaluation report written to %s", report_path)
 
 
